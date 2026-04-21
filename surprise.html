@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Bestie 🌸</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #000, #ff758c);
+    color: white;
+    text-align: center;
+}
+
+/* Intro */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#intro button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Main */
+#main {
+    display: none;
+}
+
+/* Gift */
+#gift {
+    font-size: 90px;
+    margin-top: 100px;
+    cursor: pointer;
+}
+
+/* Bouquet */
+#bouquet {
+    font-size: 50px;
+    margin-top: 20px;
+}
+
+/* Message */
+#message {
+    margin-top: 20px;
+    font-size: 22px;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Photos */
+#photos {
+    display: none;
+    margin-top: 20px;
+}
+
+/* IMAGE STYLE */
+#photos img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: 10px;
+    border: 3px solid white;
+    object-fit: cover;
+    animation: pop 1.5s;
+}
+
+@keyframes pop {
+    from {transform: scale(0); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+/* Petals */
+.petal {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(100vh); }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>Hey Bestie 💖</h1>
+    <p>I have something for you...</p>
+    <button onclick="start()">Open 🎁</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <h1>🌸 Happy Flower Day 🌸</h1>
+
+    <div id="gift" onclick="openGift()">🎁</div>
+
+    <div id="bouquet"></div>
+    <div id="message"></div>
+
+    <!-- ✅ IMAGES ADDED HERE -->
+    <div id="photos">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.09.48 PM.jpeg" alt="photo1">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.09.48 PM.jpeg1.jpeg" alt="photo2">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.09.48 PM.jpeg2.jpeg" alt="photo3">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.09.49 PM.jpeg3.jpeg" alt="photo4">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.23 PM.jpeg4.jpeg" alt="photo5">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.23 PM.jpeg5.jpeg" alt="photo6">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.25 PM.jpeg6.jpeg" alt="photo7">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.27 PM.jpeg7.jpeg" alt="photo8">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.28 PM.jpeg8.jpeg" alt="photo9">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.28 PM.jpeg9.jpeg" alt="photo10">
+        <img src="./Image/WhatsApp Image 2026-04-21 at 7.14.29 PM.jpeg0.jpeg" alt="photo11">
+        
+    </div>
+</div>
+
+
+
+<script>
+
+// Start page
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    document.getElementById("music").play();
+}
+
+// Open gift
+function openGift() {
+    document.getElementById("gift").style.display = "none";
+
+    let bouquet = document.getElementById("bouquet");
+    let flowers = ["🌹","🌸","🌼","🌷","🌺","💐"];
+    let i = 0;
+
+    let grow = setInterval(() => {
+        if (i < flowers.length) {
+            bouquet.innerHTML += flowers[i];
+            i++;
+        } else {
+            clearInterval(grow);
+            showMessage();
+        }
+    }, 500);
+}
+
+// Message typing
+const text = "These flowers are for you 💖\nBe Happy every single day 🌸\nI’m really lucky to have you ❤️";
+
+let index = 0;
+
+function showMessage() {
+    let msg = document.getElementById("message");
+
+    function type() {
+        if (index < text.length) {
+            msg.innerHTML += text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+            index++;
+            setTimeout(type, 40);
+        } else {
+            document.getElementById("photos").style.display = "block";
+        }
+    }
+    type();
+}
+
+// Falling petals
+setInterval(() => {
+    let p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = "🌸";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(p);
+
+    setTimeout(() => p.remove(), 5000);
+}, 200);
+
+</script>
+
+</body>
+</html>
